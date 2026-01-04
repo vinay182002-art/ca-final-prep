@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import "./globals.css";
+
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer"; // ✅ make sure this exists
 import { AuthProvider } from "@/context/AuthContext";
 import { ThemeProvider } from "@/context/ThemeContext";
-
+import PageTransition from "@/components/PageTransition";
 
 export const metadata: Metadata = {
   title: "CA Final Smart Prep",
@@ -16,12 +18,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body className="text-gray-900 dark:text-gray-100">
+    <html lang="en" suppressHydrationWarning>
+      <body className="antialiased bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100">
         <AuthProvider>
           <ThemeProvider>
-          <Navbar />
-          <main>{children}</main>
+            <Navbar />
+            <PageTransition>
+            <main>{children}</main>
+            </PageTransition>
+            <Footer />
           </ThemeProvider>
         </AuthProvider>
       </body>

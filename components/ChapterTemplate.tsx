@@ -2,14 +2,25 @@
 
 import { useState } from "react";
 
-const tabs = [
-  "Short Summary",
-  "Long Summary",
-  "Charts",
-  "Quiz",
-  "Written Practice",
-  "Audio Notes",
+const TABS = [
+  { key: "revision", label: "1-Day Revision" },
+  { key: "details", label: "Detailed Notes" },
+  { key: "charts", label: "Charts & Tables" },
+  { key: "quiz", label: "MCQ Quiz" },
+  { key: "writing", label: "Answer Writing" },
+  { key: "audio", label: "Audio Notes" },
 ];
+
+type Props = {
+  title: string;
+  description: string;
+  shortSummary: React.ReactNode;
+  longSummary: React.ReactNode;
+  charts: React.ReactNode;
+  quiz: React.ReactNode;
+  written: React.ReactNode;
+  audio: React.ReactNode;
+};
 
 export default function ChapterTemplate({
   title,
@@ -20,46 +31,47 @@ export default function ChapterTemplate({
   quiz,
   written,
   audio,
-}: {
-  title: string;
-  description: string;
-  shortSummary: React.ReactNode;
-  longSummary: React.ReactNode;
-  charts: React.ReactNode;
-  quiz: React.ReactNode;
-  written: React.ReactNode;
-  audio: React.ReactNode;
-}) {
-  const [activeTab, setActiveTab] = useState("Short Summary");
+}: Props) {
+  const [activeTab, setActiveTab] = useState("revision");
 
   return (
     <section className="max-w-6xl mx-auto px-6 py-12">
-      <h1 className="text-3xl font-bold mb-2">{title}</h1>
-      <p className="text-gray-600 mb-8">{description}</p>
-
-      <div className="flex flex-wrap gap-2 mb-8 border-b pb-2">
-        {tabs.map((tab) => (
-          <button
-            key={tab}
-            onClick={() => setActiveTab(tab)}
-            className={`px-4 py-2 text-sm rounded-md ${
-              activeTab === tab
-                ? "bg-gray-900 text-white"
-                : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-            }`}
-          >
-            {tab}
-          </button>
-        ))}
+      {/* HEADER */}
+      <div className="mb-10">
+        <h1 className="text-3xl font-bold">{title}</h1>
+        <p className="text-gray-400 mt-2 max-w-3xl">{description}</p>
       </div>
 
-      <div className="border border-gray-200 rounded-lg p-6">
-        {activeTab === "Short Summary" && shortSummary}
-        {activeTab === "Long Summary" && longSummary}
-        {activeTab === "Charts" && charts}
-        {activeTab === "Quiz" && quiz}
-        {activeTab === "Written Practice" && written}
-        {activeTab === "Audio Notes" && audio}
+      {/* TAB NAVIGATION */}
+      <div className="sticky top-[72px] z-30 bg-gray-900/80 backdrop-blur
+                      border border-gray-800 rounded-xl p-2 mb-8">
+        <div className="grid grid-cols-2 md:grid-cols-6 gap-2">
+          {TABS.map(tab => (
+            <button
+              key={tab.key}
+              onClick={() => setActiveTab(tab.key)}
+              className={`px-4 py-2 rounded-lg text-sm font-medium transition
+                ${
+                  activeTab === tab.key
+                    ? "bg-blue-600 text-white"
+                    : "bg-gray-800 text-gray-300 hover:bg-gray-700"
+                }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* CONTENT */}
+      <div className="bg-gray-900 border border-gray-800 rounded-2xl p-8
+                      transition-all duration-300">
+        {activeTab === "revision" && shortSummary}
+        {activeTab === "details" && longSummary}
+        {activeTab === "charts" && charts}
+        {activeTab === "quiz" && quiz}
+        {activeTab === "writing" && written}
+        {activeTab === "audio" && audio}
       </div>
     </section>
   );

@@ -1,37 +1,51 @@
+import Link from "next/link";
+
 export default function SubjectsPage() {
   return (
-    <section className="max-w-6xl mx-auto px-6 py-12">
-      <h1 className="text-3xl font-bold mb-8">
-        CA Final Subjects
-      </h1>
+    <section className="max-w-6xl mx-auto px-6 py-12 space-y-8 fade-in">
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <SubjectCard title="Financial Reporting (FR)" link="/subjects/fr" />
-        <SubjectCard title="Advanced Financial Management (AFM)" link="/subjects/afm" />
-        <SubjectCard title="Audit" link="/subjects/audit" />
-        <SubjectCard title="Direct Tax (DT)" link="/subjects/dt" />
-        <SubjectCard title="Indirect Tax (IDT)" link="/subjects/idt" />
+      <div>
+        <h1 className="section-title text-3xl">
+          Subjects
+        </h1>
+        <p className="subtle-text mt-1">
+          Choose a subject to start your preparation
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <Link
+          href="/subjects/fr"
+          className="section-card hover-lift pressable"
+        >
+          <h2 className="section-title">📘 Financial Reporting</h2>
+          <p className="subtle-text mt-1">
+            Ind AS, consolidation, financial instruments & more
+          </p>
+        </Link>
+
+        <div className="section-card opacity-50">
+          <h2 className="section-title">📊 Strategic Financial Management</h2>
+          <p className="subtle-text mt-1">Coming soon</p>
+        </div>
+
+        <div className="section-card opacity-50">
+          <h2 className="section-title">🧾 Advanced Auditing</h2>
+          <p className="subtle-text mt-1">Coming soon</p>
+        </div>
+
+        <div className="section-card opacity-50">
+          <h2 className="section-title">💰 Direct Tax</h2>
+          <p className="subtle-text mt-1">Coming soon</p>
+        </div>
+
+        <div className="section-card opacity-50">
+          <h2 className="section-title">🌍 Indirect Tax</h2>
+          <p className="subtle-text mt-1">Coming soon</p>
+        </div>
+
       </div>
     </section>
-  );
-}
-
-function SubjectCard({
-  title,
-  link,
-}: {
-  title: string;
-  link: string;
-}) {
-  return (
-    <a
-      href={link}
-      className="block border border-gray-200 rounded-xl p-6 hover:shadow-md transition"
-    >
-      <h3 className="text-lg font-semibold">{title}</h3>
-      <p className="text-sm text-gray-600 mt-2">
-        View chapters and start preparation
-      </p>
-    </a>
   );
 }

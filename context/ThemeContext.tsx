@@ -2,37 +2,36 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 
-type Theme = "light" | "dark";
+type Theme = "dark" | "light";
 
-const ThemeContext = createContext<{
+type ThemeContextType = {
   theme: Theme;
   toggleTheme: () => void;
-}>({
-  theme: "light",
+};
+
+const ThemeContext = createContext<ThemeContextType>({
+  theme: "dark",
   toggleTheme: () => {},
 });
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("light");
+  const [theme, setTheme] = useState<Theme>("dark");
 
-  // 🔁 Apply theme to <html> whenever theme changes
+  // Load theme on first mount
   useEffect(() => {
-    const root = document.documentElement;
-    root.classList.remove("light", "dark");
-    root.classList.add(theme);
-    localStorage.setItem("theme", theme);
-  }, [theme]);
-
-  // 🔁 Initial load (system / saved preference)
-  useEffect(() => {
-    const saved = localStorage.getItem("theme") as Theme | null;
-    const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-
-    setTheme(saved ?? (systemDark ? "dark" : "light"));
+    const saved = (localStorage.getItem("theme") as Theme) || "dark";
+    setTheme(saved);
+    document.documentElement.classList.toggle("dark", saved === "dark");
   }, []);
 
+  // Toggle theme
   const toggleTheme = () => {
-    setTheme((prev) => (prev === "light" ? "dark" : "light"));
+    setTheme((prev) => {
+      const next = prev === "dark" ? "light" : "dark";
+      localStorage.setItem("theme", next);
+      document.documentElement.classList.toggle("dark", next === "dark");
+      return next;
+    });
   };
 
   return (
